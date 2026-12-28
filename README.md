@@ -19,5 +19,9 @@ Works for steam locomotives (checks both coal/fuel and water on the tender or ta
 
 ## Changelog
 
+### 0.1.1 (2026-12-27)
+- Apply TextMeshPro `<color>` rich-text styling in addition to `nameLabel.color` so the highlight shows regardless of TMP/UI color overrides.
+- Match the game's `CalculateMaximumCapacity` and `<= 20%` / `<= 10%` thresholds so colors align with the game's low-fuel/water notices.
+
 ### 0.1.0 (2026-12-27)
 - Initial release: highlights locomotive names in the Engine Roster yellow below 20% fuel/water and red below 10%.

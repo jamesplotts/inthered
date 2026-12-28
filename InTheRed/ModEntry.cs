@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HarmonyLib;
 using Railroader.Modding;
 
@@ -17,7 +18,8 @@ namespace InTheRed
             {
                 _harmony = new Harmony(HarmonyId);
                 _harmony.PatchAll(typeof(ModEntry).Assembly);
-                Log.Info("In The Red loaded.");
+                int count = _harmony.GetPatchedMethods().Count();
+                Log.Info($"In The Red loaded (patched {count} method(s)).");
             }
             catch (Exception ex)
             {

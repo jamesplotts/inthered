@@ -13,6 +13,9 @@ namespace InTheRed
         private const float YellowThreshold = 0.20f;
         private const float RedThreshold = 0.10f;
 
+        private const string YellowHex = "#FFD933";
+        private const string RedHex = "#FF4D40";
+
         private static readonly Color YellowColor = new Color(1f, 0.85f, 0.20f, 1f);
         private static readonly Color RedColor = new Color(1f, 0.30f, 0.25f, 1f);
 
@@ -24,6 +27,9 @@ namespace InTheRed
 
         private static readonly Dictionary<int, (TMP_Text label, Color original)> Originals =
             new Dictionary<int, (TMP_Text label, Color original)>();
+
+        // Last logged state per engine id: 0 = normal, 1 = yellow, 2 = red.
+        private static readonly Dictionary<string, int> LastState = new Dictionary<string, int>();
 
         private static void Postfix(EngineRosterRow __instance)
         {
@@ -40,12 +46,38 @@ namespace InTheRed
             }
 
             float level = FuelLevel.LowestRatio(engine);
-            if (level >= 0f && level < RedThreshold)
+            int state;
+            if (level >= 0f && level <= RedThreshold)
+            {
+                state = 2;
+                label.richText = true;
+                label.overrideColorTags = false;
+                label.text = "<color=" + RedHex + ">" + engine.DisplayName + "</color>";
                 label.color = RedColor;
-            else if (level >= 0f && level < YellowThreshold)
+            }
+            else if (level >= 0f && level <= YellowThreshold)
+            {
+                state = 1;
+                label.richText = true;
+                label.overrideColorTags = false;
+                label.text = "<color=" + YellowHex + ">" + engine.DisplayName + "</color>";
                 label.color = YellowColor;
+            }
             else
+            {
+                state = 0;
                 label.color = entry.original;
+            }
+
+            if (!LastState.TryGetValue(engine.id, out int prev) || prev != state)
+            {
+                LastState[engine.id] = state;
+                if (state != 0 || prev != 0)
+                {
+                    string labelState = state == 2 ? "red" : state == 1 ? "yellow" : "normal";
+                    ModEntry.Log?.Info($"In The Red: {engine.DisplayName} -> {labelState} ({level * 100f:0.0}%)");
+                }
+            }
         }
 
         internal static void RestoreAll()
@@ -56,6 +88,7 @@ namespace InTheRed
                     entry.label.color = entry.original;
             }
             Originals.Clear();
+            LastState.Clear();
         }
     }
 }

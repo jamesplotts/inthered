@@ -17,7 +17,7 @@ namespace InTheRed
             if (engine == null)
                 return -1f;
 
-            string fuelLoadId = (engine.DefinitionInfo.Definition as LocomotiveDefinition)?.FuelLoadId;
+            string fuelLoadId = (engine.Definition as LocomotiveDefinition)?.FuelLoadId;
 
             if (engine is SteamLocomotive steam)
             {
@@ -71,10 +71,11 @@ namespace InTheRed
                 LoadSlot slot = slots[i];
                 if (slot.RequiredLoadIdentifier != loadId)
                     continue;
-                if (slot.MaximumCapacity <= 0f)
+                float capacity = slot.CalculateMaximumCapacity(loadId, car);
+                if (capacity <= 0f)
                     continue;
                 CarLoadInfo? info = car.GetLoadInfo(i);
-                return Mathf.Clamp01((info?.Quantity ?? 0f) / slot.MaximumCapacity);
+                return Mathf.Clamp01((info?.Quantity ?? 0f) / capacity);
             }
 
             return -1f;
