@@ -1,0 +1,12 @@
+{
+  "identifier": "jamesplotts/inthered",
+  "version": "__VERSION__",
+  "name": "In The Red",
+  "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/inthered",
+  "description": "Monitors each locomotive's fuel and water levels and highlights its name in the Engine Roster: yellow below 20%, red below 10%.",
+  "assemblies": ["InTheRed.dll"],
+  "dependencies": {
+    "required": ["rr/game >=0.6.0"]
+  }
+}
