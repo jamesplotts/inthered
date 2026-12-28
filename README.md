@@ -2,6 +2,8 @@
 
 A Railroader 0.6+ mod that monitors each locomotive's fuel and water levels and highlights its name in the Engine Roster:
 
+![Engine Roster with low fuel/water highlights](docs/roster.jpg)
+
 - **Yellow** when fuel or water drops below 20%
 - **Red** when fuel or water drops below 10%
 - **Normal** otherwise
